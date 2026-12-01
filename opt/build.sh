@@ -9,4 +9,4 @@ rsync -a \
 
 apptainer build --arch amd64 opt.sif opt.def
 
-rm off-target-probe-tracker-build
+rm -rf off-target-probe-tracker-build
