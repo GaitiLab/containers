@@ -5,28 +5,35 @@ compBioBase <- c(
 
     # Dependencies/closely releated
     "scuttle",
-    "SeuratWrappers",
+    "scran",
+    # NOTE: seurat-wrappers is only compatible with Seurat v5
+    "satijalab/seurat-wrappers",
+
+    # compatible with Seurat v4; https://github.com/satijalab/seurat-wrappers/issues/185
+    # "satijalab/seurat-wrappers@community-vignette",
+
     "SeuratObject",
-    "SeuratData",
+    "satijalab/seurat-data",
     # "bnprks/BPCells/r",
 
     # Storing data
     "qs2",
 
     # Conversion of formats Seurat/anndata --------
-    "sceasy",
-    "SeuratDisk",
+    "cellgeni/sceasy",
+    "mojaveazure/seurat-disk",
 )
 
 clusteringPkgs <- c(
     "leidenbase",
     "clustree",
+    "leiden"
 )
 
 
 qualityControlPkgs <- c(
     "scDblFinder",
-    "SoupX",
+    "SoupX"
 )
 
 grn <- c("aertslab/SCENIC")

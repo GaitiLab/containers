@@ -43,7 +43,7 @@ docker save <docker-image> > <docker-image>.tar
 3. Build Apptainer/Singularity image
 
 ```sh
-module load apptainer 
+module load apptainer
 export APPTAINER_CACHEDIR=$PWD/cache
 export APPTAINER_TMPDIR=$PWD/tmp
 mkdir -p $APPTAINER_CACHEDIR
@@ -58,7 +58,7 @@ rm -rf $APPTAINER_TMPDIR
 - Running a container interactively
 
 ```sh
-module load apptainer 
+module load apptainer
 apptainer run <image>.sif <command>
 ```
 

@@ -1,0 +1,34 @@
+Bootstrap: localimage
+# TODO ensure this path is correct
+From: /Users/joankant/Documents/Coding/containers/building_blocks/templates/rig_base.sif
+
+%files
+    # TODO ensure these paths are correct
+    install.R /install.R
+    .Rprofile /.Rprofile
+    # TODO alternatively, you can add your own R scripts
+
+%post
+    # TODO, add your own GITHUB_PAT here; for more information on creating a PAT, see https://carpentries.github.io/sandpaper-docs/github-pat.html
+    export GITHUB_PAT=
+    export R_PROFILE_SITE=/.Rprofile
+
+    # TODO add your R-version here, use `apptainer execute rig_base.sif rig available` to see which R versions are available with rig
+    rig add 4.4.3
+    rig default 4.4.3
+
+    Rscript /install.R
+
+%runscript
+    exec /bin/bash "$@"
+
+%environment
+    export PATH="/root/.local/bin:$PATH"
+    export R_PROFILE_SITE=/.Rprofile
+    export OSH=/root/.oh-my-bash
+    export R_LIBS_USER="/root/R/x86_64-pc-linux-gnu-library/4.4"
+    export PKG_LIBRARY="/root/R/x86_64-pc-linux-gnu-library/4.4"
+    export R_LIBS_SITE=""
+    export TZ="America/Toronto"
+
+
