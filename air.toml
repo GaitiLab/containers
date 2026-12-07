@@ -4,5 +4,15 @@ indent-width = 4
 indent-style = "space"
 line-ending = "auto"
 persistent-line-breaks = true
-exclude = [".nextflow/", "slurm_out", "Python"]
+exclude = [
+    ".nextflow/",
+    "**/slurm_out",
+    "**/.Renviron",
+    "04_results",
+    "01_docs",
+    "02_data",
+    '00_misc',
+    "misc",
+    "data"
+]
 default-exclude = true

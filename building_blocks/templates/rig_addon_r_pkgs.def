@@ -1,0 +1,29 @@
+Bootstrap: localimage
+# TODO ensure this path is correct
+From: templates/rig_base.sif
+
+%files
+    # TODO ensure these paths are correct
+    r_pkgs/core_general.R /core_general.R
+    r_pkgs/.Rprofile /.Rprofile
+    # TODO alternatively, you can add your own R scripts
+
+%post
+    # TODO, add your own GITHUB_PAT here; for more information on creating a PAT, see https://carpentries.github.io/sandpaper-docs/github-pat.html
+    export GITHUB_PAT=
+    export R_PROFILE_SITE=/.Rprofile
+
+    # TODO add your R-version here, use `apptainer execute rig_base.sif rig available` to see which R versions are available with rig
+    rig add 4.3.3
+
+    Rscript /core_general.R
+    # TODO add additional R packages, either use the scripts in r_pkgs/ or create your own
+
+%runscript
+    exec /bin/bash "$@"
+
+%environment
+    export PATH="/root/.local/bin:$PATH"
+    export R_PROFILE_SITE=/.Rprofile
+    export OSH=/root/.oh-my-bash
+

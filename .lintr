@@ -1,12 +1,16 @@
-linters: linters_with_defaults(
-    object_usage_linter(
-        interpret_glue = TRUE
+linters: lintr::linters_with_defaults(
+        object_usage_linter = lintr::object_usage_linter(
+            interpret_glue = NULL,
+            interpret_extensions = c("glue", "rlang"),
+            skip_with = TRUE
         ),
-    object_name_linter = NULL, 
-    indentation_linter(
-        indent = 4L
-    ),
-    commented_code_linter=NULL, 
-    line_length_linter(80L),
-    pipe_continuation_linter()
+        object_name_linter = lintr::object_name_linter(
+            styles = c("CamelCase", "camelCase")
+        ),
+        indentation_linter = lintr::indentation_linter(
+            indent = 4L
+        ),
+        commented_code_linter = NULL,
+        line_length_linter = lintr::line_length_linter(80L),
+        pipe_continuation_linter = lintr::pipe_continuation_linter(), defaults = lintr::linters_with_tags("best_practices")
     )
